@@ -16,7 +16,6 @@ $wingetPackages = @(
     "LLVM.LLVM",
     "sharkdp.fd",
     "lsd-rs.lsd",
-    "wez.wezterm",
     "ezwinports.make",
     "Kitware.CMake"
 )

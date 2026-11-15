@@ -52,7 +52,7 @@ cd dotfiles
 .\setup.ps1
 ```
 
-The Windows package script installs the terminal apps used by this repo, including Windows Terminal and WezTerm.
+The Windows package script installs the terminal apps used by this repo, including Windows Terminal.
 
 Advanced:
 
