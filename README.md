@@ -1,16 +1,15 @@
 Dotfiles
 ========
 
-Cross-platform dotfiles for Ubuntu and Windows with a native installer flow.
+Cross-platform dotfiles for Debian/Ubuntu and Windows with native install scripts.
 
 Principles
 ----------
 
-- `scripts/*/install-packages` installs software, not configs.
-- `install` installs configs, not software.
+- Package scripts install software; dotfile installers manage configs.
+- `install.sh` runs the full Debian/Ubuntu flow: base packages, extras, and dotfiles.
 - Existing files are backed up before replacement.
 - Reapplying the installer is safe.
-- Optional app-specific configs stay out of the default install path.
 
 Repository layout
 -----------------
@@ -19,47 +18,74 @@ Repository layout
 - `install.ps1`
 - `scripts/common/`
 - `scripts/ubuntu/install-packages.sh`
+- `scripts/ubuntu/install-extras.sh`
 - `scripts/windows/install-packages.ps1`
 - `dotfiles/`
 - `local/examples/`
 
+Supported platforms
+-------------------
+
+- Debian and Ubuntu (including derivatives that declare `debian`/`ubuntu` in `ID_LIKE`).
+- Linux `x86_64` and `aarch64`.
+- Run the installers as a regular user; `sudo` is used only for system-level changes.
+
+Tool versions
+-------------
+
+External tools use pinned versions by default and can be overridden with environment variables:
+
+- `KUBECTL_VERSION`
+- `LAZYGIT_VERSION`
+- `MINIKUBE_VERSION`
+- `NEOVIM_VERSION`
+- `RUSTUP_VERSION`
+- `RUST_TOOLCHAIN`
+
+Debian/Ubuntu extras
+--------------------
+
+`scripts/ubuntu/install-extras.sh` installs or ensures:
+
+- Podman and `podman-compose`
+- `kubectl`
+- `lazygit`
+- Neovim
+- `rustup` with the configured Rust toolchain
+
+Each extra checks whether it is already installed and skips work when possible.
+
 Install
 -------
 
-Recommended:
-
-Use the `setup` script for your platform to run the full flow.
-
-Ubuntu:
+Debian/Ubuntu full flow:
 
 ```bash
 git clone <repo>
 cd dotfiles
-./setup.sh
+./install.sh
 ```
 
-Ubuntu with extras and optional configs:
-
-```bash
-./setup.sh --with-extras --include-optional
-```
-
-Windows:
+Windows packages:
 
 ```powershell
 git clone <repo>
 cd dotfiles
-.\setup.ps1
+.\scripts\windows\install-packages.ps1
 ```
 
-The Windows package script installs the terminal apps used by this repo, including Windows Terminal.
+Windows dotfiles:
+
+```powershell
+.\install.ps1
+```
 
 Advanced:
 
-- Ubuntu packages only: `./scripts/ubuntu/install-packages.sh --with-extras`
-- Ubuntu install only: `./install.sh --include-optional`
+- Debian/Ubuntu base packages only: `./scripts/ubuntu/install-packages.sh`
+- Debian/Ubuntu extras only: `./scripts/ubuntu/install-extras.sh`
 - Windows packages only: `.\scripts\windows\install-packages.ps1`
-- Windows install only: `.\install.ps1 -IncludeOptional`
+- Windows dotfiles only: `.\install.ps1`
 
 Backups
 -------

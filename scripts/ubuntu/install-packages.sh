@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+set -Eeuo pipefail
+
+trap 'status=$?; printf "[dotfiles] ERROR line %s (exit %s): %s\n" "$LINENO" "$status" "$BASH_COMMAND" >&2; exit "$status"' ERR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOTFILES_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# shellcheck source=../common/helpers.sh
 source "${DOTFILES_DIR}/common/helpers.sh"
 
+dotfiles_detect_os
+dotfiles_require_command apt-get
+
 packages=(
-	ack-grep
+	ack
 	apt-transport-https
 	bash-completion
 	bat
@@ -21,7 +27,6 @@ packages=(
 	fontconfig
 	fzf
 	git
-	git-core
 	git-doc
 	git-man
 	gnupg
@@ -43,14 +48,17 @@ packages=(
 )
 
 dotfiles_log "Updating apt metadata"
-sudo apt-get update
+dotfiles_root env DEBIAN_FRONTEND=noninteractive apt-get update
 
-dotfiles_log "Installing base Ubuntu packages"
-sudo apt-get install -y "${packages[@]}"
+dotfiles_log "Installing base ${DOTFILES_OS_ID} packages"
+dotfiles_root env DEBIAN_FRONTEND=noninteractive apt-get install -y \
+	-o Dpkg::Options::=--force-confdef \
+	-o Dpkg::Options::=--force-confold \
+	"${packages[@]}"
 
 if command -v fc-cache >/dev/null 2>&1; then
 	dotfiles_log "Refreshing font cache"
-	fc-cache -fv
+	fc-cache -f >/dev/null
 fi
 
 dotfiles_log "Package install complete"

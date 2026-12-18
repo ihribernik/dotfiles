@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
 
-set -euo pipefail
+set -Eeuo pipefail
+
+trap 'status=$?; printf "[dotfiles] ERROR line %s (exit %s): %s\n" "$LINENO" "$status" "$BASH_COMMAND" >&2; exit "$status"' ERR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOTFILES_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# shellcheck source=../common/helpers.sh
 source "${DOTFILES_DIR}/common/helpers.sh"
+
+dotfiles_detect_os
 
 dotfiles_log "Installing extra packages from ${SCRIPT_DIR}"
 
-source "${SCRIPT_DIR}/docker.sh"
-source "${SCRIPT_DIR}/kubectl.sh"
-source "${SCRIPT_DIR}/lazygit.sh"
-source "${SCRIPT_DIR}/nvim.sh"
-source "${SCRIPT_DIR}/rustup.sh"
+for script in podman kubectl lazygit nvim rustup; do
+	dotfiles_log "Running ${script}.sh"
+	bash "${SCRIPT_DIR}/${script}.sh"
+done
 
-dotfiles_log "done with extra packages"
+dotfiles_log "Done with extra packages"

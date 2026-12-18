@@ -15,6 +15,7 @@ $wingetPackages = @(
     "jqlang.jq",
     "LLVM.LLVM",
     "sharkdp.fd",
+    "Neovim.Neovim",
     "lsd-rs.lsd",
     "ezwinports.make",
     "Kitware.CMake"
