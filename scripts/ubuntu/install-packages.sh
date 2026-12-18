@@ -32,6 +32,7 @@ packages=(
 	golang-go
 	htop
 	jq
+	libsqlite3-dev
 	luarocks
 	python3-dev
 	python3-pip

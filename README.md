@@ -39,6 +39,7 @@ External tools use pinned versions by default and can be overridden with environ
 - `KUBECTL_VERSION`
 - `LAZYGIT_VERSION`
 - `MINIKUBE_VERSION`
+- `NEOVIM_NODE_VERSION`
 - `NEOVIM_VERSION`
 - `NODE_VERSION`
 - `NVM_VERSION`
@@ -57,7 +58,7 @@ Debian/Ubuntu extras
 - `lazygit`
 - `minikube`
 - Neovim
-- `rustup` with the configured Rust toolchain
+- `rustup` with the configured Rust toolchain plus `rust-analyzer`, `rustfmt`, and `clippy`
 - AWS CLI v2
 - `uv`
 - NVM and Node.js
