@@ -23,8 +23,6 @@ packages=(
 	clang
 	curl
 	fd-find
-	fish
-	fontconfig
 	fzf
 	gh
 	git
@@ -34,7 +32,6 @@ packages=(
 	golang-go
 	htop
 	jq
-	libnotify-bin
 	luarocks
 	python3-dev
 	python3-pip
@@ -43,7 +40,6 @@ packages=(
 	screen
 	tmux
 	unzip
-	vim
 	wget
 	xclip
 )
@@ -56,10 +52,5 @@ dotfiles_root env DEBIAN_FRONTEND=noninteractive apt-get install -y \
 	-o Dpkg::Options::=--force-confdef \
 	-o Dpkg::Options::=--force-confold \
 	"${packages[@]}"
-
-if command -v fc-cache >/dev/null 2>&1; then
-	dotfiles_log "Refreshing font cache"
-	fc-cache -f >/dev/null
-fi
 
 dotfiles_log "Package install complete"

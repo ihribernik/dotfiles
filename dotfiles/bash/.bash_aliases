@@ -10,6 +10,8 @@ if [ -x "$(command -v minikube)" ]; then
 	export INGRESS_HOST=$(minikube ip)
 fi
 
-if [ -x "$(command -v vim)" ]; then
+if command -v nvim >/dev/null 2>&1; then
+	export EDITOR=nvim
+elif command -v vim >/dev/null 2>&1; then
 	export EDITOR=vim
 fi

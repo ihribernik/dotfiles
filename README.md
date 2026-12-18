@@ -40,6 +40,9 @@ External tools use pinned versions by default and can be overridden with environ
 - `LAZYGIT_VERSION`
 - `MINIKUBE_VERSION`
 - `NEOVIM_VERSION`
+- `NODE_VERSION`
+- `NVM_VERSION`
+- `PRE_COMMIT_VERSION`
 - `RUSTUP_VERSION`
 - `RUST_TOOLCHAIN`
 - `UV_VERSION`
@@ -57,8 +60,10 @@ Debian/Ubuntu extras
 - `rustup` with the configured Rust toolchain
 - AWS CLI v2
 - `uv`
+- NVM and Node.js
+- `pre-commit` via `uv tool`
 
-The base package installation also includes `gh` (GitHub CLI).
+The base package installation also includes `gh` (GitHub CLI) and is tuned for headless Debian/Ubuntu systems.
 
 Each extra checks whether it is already installed and skips work when possible.
 
@@ -93,6 +98,23 @@ Advanced:
 - Debian/Ubuntu extras only: `./scripts/ubuntu/install-extras.sh`
 - Windows packages only: `.\scripts\windows\install-packages.ps1`
 - Windows dotfiles only: `.\install.ps1`
+
+WSL
+---
+
+When Ubuntu runs under WSL:
+
+- Enable systemd before using Podman/minikube. In `/etc/wsl.conf`:
+
+  ```ini
+  [boot]
+  systemd=true
+  ```
+
+  Then run `wsl --shutdown` from Windows and reopen the distro.
+- `xclip` is installed for Neovim's `clipboard=unnamedplus` through WSLg.
+- Windows Terminal uses `JetBrainsMonoNL Nerd Font`; install that font on Windows for the LazyVim icons.
+- `gh auth login` and `aws configure` still need to be run manually after installation.
 
 Backups
 -------

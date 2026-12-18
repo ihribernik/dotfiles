@@ -13,6 +13,7 @@ $wingetPackages = @(
     "GitHub.cli",
     "Amazon.AWSCLI",
     "astral-sh.uv",
+    "Rustlang.Rustup",
     "sharkdp.bat",
     "jqlang.jq",
     "LLVM.LLVM",
