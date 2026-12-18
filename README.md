@@ -35,12 +35,14 @@ Tool versions
 
 External tools use pinned versions by default and can be overridden with environment variables:
 
+- `AWS_CLI_VERSION`
 - `KUBECTL_VERSION`
 - `LAZYGIT_VERSION`
 - `MINIKUBE_VERSION`
 - `NEOVIM_VERSION`
 - `RUSTUP_VERSION`
 - `RUST_TOOLCHAIN`
+- `UV_VERSION`
 
 Debian/Ubuntu extras
 --------------------
@@ -50,8 +52,13 @@ Debian/Ubuntu extras
 - Podman and `podman-compose`
 - `kubectl`
 - `lazygit`
+- `minikube`
 - Neovim
 - `rustup` with the configured Rust toolchain
+- AWS CLI v2
+- `uv`
+
+The base package installation also includes `gh` (GitHub CLI).
 
 Each extra checks whether it is already installed and skips work when possible.
 

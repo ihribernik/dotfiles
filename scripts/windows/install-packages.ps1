@@ -11,6 +11,8 @@ $wingetPackages = @(
     "BurntSushi.ripgrep.MSVC",
     "junegunn.fzf",
     "GitHub.cli",
+    "Amazon.AWSCLI",
+    "astral-sh.uv",
     "sharkdp.bat",
     "jqlang.jq",
     "LLVM.LLVM",

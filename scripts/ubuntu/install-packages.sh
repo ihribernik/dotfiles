@@ -26,6 +26,7 @@ packages=(
 	fish
 	fontconfig
 	fzf
+	gh
 	git
 	git-doc
 	git-man

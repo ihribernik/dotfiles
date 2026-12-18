@@ -14,7 +14,7 @@ dotfiles_detect_os
 
 dotfiles_log "Installing extra packages from ${SCRIPT_DIR}"
 
-for script in podman kubectl lazygit nvim rustup; do
+for script in podman kubectl lazygit minikube nvim rustup awscli uv; do
 	dotfiles_log "Running ${script}.sh"
 	bash "${SCRIPT_DIR}/${script}.sh"
 done

@@ -64,11 +64,13 @@ dotfiles_detect_arch() {
 	x86_64 | amd64)
 		DOTFILES_ARCH_GO="amd64"
 		DOTFILES_ARCH_X86="x86_64"
+		DOTFILES_ARCH_GNU="x86_64"
 		DOTFILES_ARCH_RUSTUP="x86_64-unknown-linux-gnu"
 		;;
 	aarch64 | arm64)
 		DOTFILES_ARCH_GO="arm64"
 		DOTFILES_ARCH_X86="arm64"
+		DOTFILES_ARCH_GNU="aarch64"
 		DOTFILES_ARCH_RUSTUP="aarch64-unknown-linux-gnu"
 		;;
 	*)
