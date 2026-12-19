@@ -2,6 +2,12 @@
 	name = Ivan Hribernik
 	email = cihribernik@gmail.com
 
+[core]
+	editor = nvim
+
+[sequence]
+	editor = nvim
+
 [alias]
     co = checkout
     l = log --color --graph --pretty=format:'%Cgreen%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C("#849598")<%an>%Creset' --abbrev-commit
