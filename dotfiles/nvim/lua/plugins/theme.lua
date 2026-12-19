@@ -1,5 +1,6 @@
 local spec = {
-  "arcticicestudio/nord-vim",
+  "projekt0n/github-nvim-theme",
+  priority = 1000,
 }
 
 return spec
