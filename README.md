@@ -117,6 +117,17 @@ When Ubuntu runs under WSL:
 - Windows Terminal uses `JetBrainsMonoNL Nerd Font`; install that font on Windows for the LazyVim icons.
 - `gh auth login` and `aws configure` still need to be run manually after installation.
 
+Shell
+-----
+
+`install.sh` installs zsh and links `dotfiles/.zshrc` to `~/.zshrc`. The old bash configuration is kept in the repository for reference but is no longer installed.
+
+To make zsh your login shell:
+
+```bash
+chsh -s "$(command -v zsh)"
+```
+
 Backups
 -------
 

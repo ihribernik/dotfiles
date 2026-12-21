@@ -43,6 +43,7 @@ packages=(
 	unzip
 	wget
 	xclip
+	zsh
 )
 
 dotfiles_log "Updating apt metadata"
