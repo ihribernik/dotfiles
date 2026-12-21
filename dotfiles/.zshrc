@@ -13,7 +13,7 @@ setopt HIST_IGNORE_SPACE
 
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""
+ZSH_THEME="robbyrussell"
 plugins=(
   git
   golang
@@ -60,8 +60,3 @@ export NVM_DIR="$HOME/.nvm"
 
 # Rust
 [ -s "$HOME/.cargo/env" ] && \. "$HOME/.cargo/env"
-
-# Oh My Posh
-if command -v oh-my-posh >/dev/null 2>&1; then
-  eval "$(oh-my-posh init zsh)"
-fi
