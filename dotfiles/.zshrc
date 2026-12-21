@@ -11,9 +11,26 @@ setopt HIST_IGNORE_DUPS
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_SPACE
 
-# Autocompletion
-autoload -Uz compinit
-compinit
+# Oh My Zsh
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+plugins=(
+  git
+  golang
+  python
+  uv
+  fzf
+  z
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+)
+
+if [[ -s "$ZSH/oh-my-zsh.sh" ]]; then
+  source "$ZSH/oh-my-zsh.sh"
+else
+  autoload -Uz compinit
+  compinit
+fi
 
 # Keybindings
 bindkey -e

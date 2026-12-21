@@ -43,6 +43,7 @@ External tools use pinned versions by default and can be overridden with environ
 - `NEOVIM_VERSION`
 - `NODE_VERSION`
 - `NVM_VERSION`
+- `OH_MY_ZSH_COMMIT`
 - `PRE_COMMIT_VERSION`
 - `RUSTUP_VERSION`
 - `RUST_TOOLCHAIN`
@@ -62,6 +63,7 @@ Debian/Ubuntu extras
 - AWS CLI v2
 - `uv`
 - NVM and Node.js
+- Oh My Zsh
 - `pre-commit` via `uv tool`
 
 The base package installation also includes `gh` (GitHub CLI) and is tuned for headless Debian/Ubuntu systems.
