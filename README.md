@@ -116,6 +116,11 @@ When Ubuntu runs under WSL:
 
   Then run `wsl --shutdown` from Windows and reopen the distro.
 - `xclip` is installed for Neovim's `clipboard=unnamedplus` through WSLg.
+- WSL defaults to UTC and does not follow the Windows timezone. To match it (for example, Argentina):
+
+  ```bash
+  sudo timedatectl set-timezone America/Argentina/Buenos_Aires
+  ```
 - Windows Terminal uses `JetBrainsMonoNL Nerd Font`; install that font on Windows for the LazyVim icons.
 - `gh auth login` and `aws configure` still need to be run manually after installation.
 
